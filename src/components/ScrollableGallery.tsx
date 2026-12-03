@@ -1,5 +1,6 @@
 import type { CardData } from "../types";
 import { ImageCardThumb } from "./ImageCardThumb";
+import { RetroScrollArea } from "./RetroScrollArea";
 
 type ScrollableGalleryProps = {
   cards: CardData[];
@@ -13,7 +14,7 @@ export function ScrollableGallery({
   isTooltipDisabled = false,
 }: ScrollableGalleryProps) {
   return (
-    <main className="cards-scroll">
+    <RetroScrollArea className="cards-scroll" symmetric>
       <div className="cards-grid">
         {cards.map((card) => (
           <div key={card.id} className="cards-grid-item">
@@ -25,6 +26,6 @@ export function ScrollableGallery({
           </div>
         ))}
       </div>
-    </main>
+    </RetroScrollArea>
   );
 }

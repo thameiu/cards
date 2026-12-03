@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CARD_TAGS } from "../lib/cardTags";
 import type { CardData, CardTag } from "../types";
 import { ImageCardThumb } from "./ImageCardThumb";
+import { RetroScrollArea } from "./RetroScrollArea";
 
 type TarotPageProps = {
   cards: CardData[];
@@ -142,7 +143,7 @@ export function TarotPage({
   };
 
   return (
-    <main className="tarot-page">
+    <RetroScrollArea className="tarot-page" symmetric>
       {!hasDrawn ? (
         <button type="button" className="tarot-draw-button" onClick={handleDrawCards}>
           draw cards
@@ -185,6 +186,6 @@ export function TarotPage({
           </div>
         </div>
       )}
-    </main>
+    </RetroScrollArea>
   );
 }

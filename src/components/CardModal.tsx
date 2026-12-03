@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { CARD_TAG_MAP } from "../lib/cardTags";
 import type { CardData } from "../types";
 import { Viewer3D } from "./Viewer3D";
+import { RetroScrollArea } from "./RetroScrollArea";
 
 type CardModalProps = {
   card: CardData;
@@ -323,7 +324,9 @@ export function CardModal({
                 })}
               </div>
             </div>
-            <p className="modal-description">{card.description}</p>
+            <RetroScrollArea as="p" className="modal-description">
+              {card.description}
+            </RetroScrollArea>
           </section>
         </div>
       </div>

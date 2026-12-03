@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { CARD_TAGS } from "../lib/cardTags";
+import { LoaderBar } from "./Loader";
 
 type InitialLoaderProps = {
   progress: number;
@@ -22,8 +23,6 @@ export function InitialLoader({ progress }: InitialLoaderProps) {
     };
   }, [loadingMessages]);
 
-  const filledCells = progress <= 0 ? 0 : Math.min(10, Math.ceil(progress * 10));
-
   return (
     <div className="initial-loader-screen">
       <div className="loader initial-loader" aria-hidden="true">
@@ -45,14 +44,7 @@ export function InitialLoader({ progress }: InitialLoaderProps) {
                 <span className="loader-dot">.</span>
               </span>
             </p>
-            <div className="initial-loader-bar">
-              {Array.from({ length: 10 }, (_, index) => (
-                <span
-                  key={index}
-                  className={`initial-loader-cell${index < filledCells ? " is-filled" : ""}`}
-                />
-              ))}
-            </div>
+            <LoaderBar progress={progress} />
           </div>
         </div>
       </div>

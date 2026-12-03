@@ -93,6 +93,7 @@ export default function App() {
   const [displayMode, setDisplayMode] = useState<ViewMode>(getInitialViewMode);
   const [isViewFading, setIsViewFading] = useState(false);
   const [areGalleryImagesReady, setAreGalleryImagesReady] = useState(false);
+  const [galleryLoadProgress, setGalleryLoadProgress] = useState(0);
   const [areSiteAssetsReady, setAreSiteAssetsReady] = useState(false);
   const [siteLoadProgress, setSiteLoadProgress] = useState(0);
   const [isInitialLoaderDone, setIsInitialLoaderDone] = useState(getInitialLoaderDone);
@@ -144,6 +145,7 @@ export default function App() {
     const gallerySourceSet = new Set(galleryImageSources);
 
     if (!siteImageSources.length) {
+      setGalleryLoadProgress(1);
       setSiteLoadProgress(1);
       setAreGalleryImagesReady(true);
       setAreSiteAssetsReady(true);
@@ -166,6 +168,7 @@ export default function App() {
 
         if (gallerySourceSet.delete(src)) {
           loadedGalleryImageCount += 1;
+          setGalleryLoadProgress(loadedGalleryImageCount / galleryImageSources.length);
           if (loadedGalleryImageCount >= galleryImageSources.length) {
             setAreGalleryImagesReady(true);
           }
@@ -176,6 +179,7 @@ export default function App() {
         return;
       }
 
+      setGalleryLoadProgress(1);
       setSiteLoadProgress(1);
       setAreGalleryImagesReady(true);
       setAreSiteAssetsReady(true);
@@ -358,7 +362,7 @@ export default function App() {
           ) : null}
           {shouldShowGalleryLoader ? (
             <div className="gallery-loader-screen">
-              <Loader />
+              <Loader progress={galleryLoadProgress} />
             </div>
           ) : null}
         </div>

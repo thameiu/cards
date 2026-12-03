@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { RetroScrollArea } from "./RetroScrollArea";
 import type { CSSProperties } from "react";
 import { getImageSourceCandidates } from "../lib/imageSources";
 import type { CardData } from "../types";
@@ -115,7 +116,7 @@ export function AboutPage({ cards, totalCardCount }: AboutPageProps) {
       setGhostBounds({
         left: rect.left,
         top: rect.top,
-        width: Math.max(rect.width - 18, 0),
+        width: main.clientWidth,
         height: rect.height,
       });
     };
@@ -205,8 +206,8 @@ export function AboutPage({ cards, totalCardCount }: AboutPageProps) {
   };
 
   return (
-    <main
-      ref={mainRef}
+    <RetroScrollArea
+      viewportRef={mainRef}
       className="about-page"
       onPointerDown={(event) => {
         pointerDownRef.current = {
@@ -357,6 +358,6 @@ export function AboutPage({ cards, totalCardCount }: AboutPageProps) {
           fetchPriority="low"
         />
       </div>
-    </main>
+    </RetroScrollArea>
   );
 }
